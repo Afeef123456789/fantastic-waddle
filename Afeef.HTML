@@ -1,0 +1,3629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kilo Biriyani</title>
+    <link rel="icon" href="./Images/images.jpg">
+    <style>
+        /* Base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f3f6f9a5;
+            color: rgb(0, 0, 0);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header styles */
+        header {
+            background-color: #ff6b6b;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgb(37, 99, 128);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo img {
+            height: 80px;
+            width: auto;
+            border-radius: 8px;
+        }
+        
+        .logo h1 {
+            color: rgb(12, 0, 0);
+            font-size: 30px;
+        }
+        
+        /* Navigation styles */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        nav a {
+            color: rgb(0, 0, 0);
+            text-decoration: none;
+            font-weight: 750;
+            font-size: 18px;
+            padding: 9px 12px;
+            border-radius: 4x;
+            transition: background-color 0.3s;
+        }
+        
+        nav a:hover {
+            background-color: rgba(239, 236, 239, 0.941);
+        }
+        
+        .login-btn {
+            background-color: rgb(255, 255, 255);
+            color: #111010 !important;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+        
+        .login-btn:hover {
+            background-color: #0981f8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(138, 26, 189, 0.644);
+        }
+        
+        .user-welcome {
+            background-color: #4CAF50;
+            color: rgb(239, 17, 17) !important;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* Hero section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('');
+            background-size: cover;
+            background-position: center;
+            color: rgb(16, 17, 1);
+            text-align: center;
+            padding: 100px 20px;
+            margin-bottom: 60px;
+        }
+        
+        .hero h2 {
+            font-size: 50px;
+            margin-bottom: 40px;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 50px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: hsl(0, 0%, 100%);
+            color: rgb(0, 0, 0);
+            padding: 13px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 750;
+            font-size: 15px;
+            transition: transform 0.3s, background-color 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn:hover {
+            background-color: #0a80e0;
+            transform: translateY(-3px);
+        }
+        
+        /* Section styles */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: #0f0f0f;
+            font-size: 40px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: #ff6b6b;
+            margin: 15px auto;
+        }
+        
+        /* Benefits section */
+        #benefits {
+            background-color: #fff5f5;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .benefit-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .benefit-card h3 {
+            color: #ff6b6b;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+        
+        /* Counts Us Section */
+        .counts-us-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+        
+        .counts-us-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .counts-us-form-container {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .counts-us-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .counts-us-form h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+            font-size: 24px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .form-group label {
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #ff6b6b;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .counts-us-submit-btn {
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .counts-us-submit-btn:hover {
+            background-color: #ff5252;
+        }
+        
+        .counts-us-submit-btn i {
+            font-size: 18px;
+        }
+        
+        .whatsapp-success {
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e8f5e9;
+            border-radius: 8px;
+            border: 2px solid #4CAF50;
+            color: #2e7d32;
+            font-weight: 600;
+            display: none;
+        }
+        
+        /* Food section */
+        #ourfood {
+            background-color: #fff5f5;
+        }
+        
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .food-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .food-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .food-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .food-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .food-card:hover .food-image img {
+            transform: scale(1.1);
+        }
+        
+        .food-info {
+            padding: 20px;
+        }
+        
+        .food-info h3 {
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        
+        .food-price {
+            color: #ff6b6b;
+            font-weight: 600;
+            font-size: 18px;
+        }
+        
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #ff6b6b;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            border: none;
+        }
+        
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .back-to-top:hover {
+            background-color: #ff5252;
+            transform: translateY(-5px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 20px;
+            color: #ff6b6b;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: #ff6b6b;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            font-size: 14px;
+            color: #aaa;
+        }
+        
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 1000px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .video-modal-content {
+            max-width: 900px;
+            padding: 20px;
+        }
+        
+        .address-modal-content {
+            max-width: 500px;
+            padding: 40px;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #ff6b6b;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: #ff5252;
+        }
+        
+        .modal-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+            font-size: 32px;
+        }
+        
+        .order-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .order-card {
+            background-color: #fff5f5;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            position: relative;
+        }
+        
+        .order-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .order-image {
+            height: 180px;
+            overflow: hidden;
+        }
+        
+        .order-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .order-info {
+            padding: 20px;
+        }
+        
+        .order-info h3 {
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        
+        .order-price {
+            color: #ff6b6b;
+            font-weight: 600;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        
+        .order-btn {
+            display: block;
+            width: 100%;
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .order-btn:hover {
+            background-color: #ff5252;
+        }
+        
+        /* Star Rating Styles */
+        .star-rating {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: #ffc107;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.3s ease;
+        }
+        
+        .star-rating.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .star-rating::before {
+            content: "★";
+            position: absolute;
+            font-size: 44px;
+            color: #ffc107;
+            z-index: -1;
+        }
+        
+        /* Cart badge */
+        .cart-badge {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #ff6b6b;
+            color: white;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+            z-index: 1001;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Address Modal Styles */
+        .address-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .address-submit-btn {
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+        
+        .address-submit-btn:hover {
+            background-color: #ff5252;
+        }
+        
+        /* Video Player Styles */
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            margin-bottom: 20px;
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            border: none;
+        }
+        
+        /* Login Modal Styles */
+        .login-modal-content {
+            max-width: 450px;
+            padding: 40px;
+        }
+        
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .login-submit-btn {
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+        }
+        
+        .login-submit-btn:hover {
+            background-color: #ff5252;
+        }
+        
+        .signup-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+        
+        /* Loading Spinner Styles */
+        .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .login-submit-btn.loading {
+            background-color: #ff5252;
+            pointer-events: none;
+        }
+        
+        .login-submit-btn.loading .loading-spinner {
+            display: block;
+        }
+        
+        /* Cart notification */
+        .cart-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 1001;
+            display: none;
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        /* Address Button Styles */
+        .address-btn-container {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px dashed #e0e0e0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .address-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .address-btn:hover {
+            background-color: #45a049;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .dishes-btn {
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .dishes-btn:hover {
+            background-color: #0b7dda;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Admin Button Styles */
+        .admin-btn {
+            background-color: #9C27B0;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .admin-btn:hover {
+            background-color: #7B1FA2;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Dishes Ordered Page Styles */
+        .dishes-ordered-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .dishes-ordered-header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+            font-size: 32px;
+            position: relative;
+        }
+        
+        .dishes-ordered-header::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: #ff6b6b;
+            margin: 15px auto;
+        }
+        
+        .dishes-list {
+            margin-bottom: 30px;
+        }
+        
+        .dish-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.3s;
+        }
+        
+        .dish-item:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .dish-name {
+            font-weight: 600;
+            font-size: 18px;
+            flex: 2;
+        }
+        
+        .dish-quantity {
+            background-color: #ff6b6b;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin: 0 15px;
+        }
+        
+        .dish-price {
+            font-weight: 600;
+            color: #ff6b6b;
+            flex: 1;
+            text-align: right;
+        }
+        
+        .dish-total {
+            font-weight: 600;
+            color: #333;
+            flex: 1;
+            text-align: right;
+        }
+        
+        .total-dishes {
+            text-align: center;
+            font-size: 20px;
+            font-weight: 600;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+        }
+        
+        .total-amount {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #fff5f5;
+            border-radius: 10px;
+            color: #ff6b6b;
+            border: 2px solid #ff6b6b;
+        }
+        
+        .back-btn {
+            display: block;
+            margin: 30px auto 0;
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .back-btn:hover {
+            background-color: #ff5252;
+            transform: translateY(-2px);
+        }
+        
+        .no-orders {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+            font-size: 18px;
+        }
+        
+        .dish-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .dish-header-item {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .dish-header-name {
+            flex: 2;
+            text-align: left;
+        }
+        
+        /* Address Submitted Message Styles */
+        .address-submitted-message {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #e8f5e9;
+            border-radius: 10px;
+            border: 2px solid #4CAF50;
+            color: #2e7d32;
+            font-weight: 600;
+            font-size: 18px;
+        }
+        
+        /* Admin Panel Styles */
+        .admin-panel-container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .admin-panel-header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+            font-size: 32px;
+            position: relative;
+        }
+        
+        .admin-panel-header::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: #9C27B0;
+            margin: 15px auto;
+        }
+        
+        .admin-login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        .admin-login-btn {
+            background-color: #9C27B0;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+        
+        .admin-login-btn:hover {
+            background-color: #7B1FA2;
+        }
+        
+        .admin-back-btn {
+            display: block;
+            margin: 30px auto 0;
+            background-color: #9C27B0;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .admin-back-btn:hover {
+            background-color: #7B1FA2;
+            transform: translateY(-2px);
+        }
+        
+        /* Upload Button Styles */
+        .upload-btn {
+            background-color: #FF9800;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-right: 15px;
+        }
+        
+        .upload-btn:hover {
+            background-color: #F57C00;
+            transform: translateY(-2px);
+        }
+        
+        .admin-buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .users-list {
+            margin-bottom: 30px;
+        }
+        
+        .user-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.3s;
+        }
+        
+        .user-item:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .user-name {
+            font-weight: 600;
+            font-size: 18px;
+            flex: 2;
+        }
+        
+        .user-email {
+            font-weight: 500;
+            color: #666;
+            flex: 3;
+        }
+        
+        .user-login-time {
+            font-weight: 500;
+            color: #888;
+            flex: 2;
+            text-align: right;
+        }
+        
+        .user-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .user-header-name {
+            flex: 2;
+            text-align: left;
+        }
+        
+        .user-header-email {
+            flex: 3;
+            text-align: left;
+        }
+        
+        .user-header-time {
+            flex: 2;
+            text-align: right;
+        }
+        
+        .total-users {
+            text-align: center;
+            font-size: 20px;
+            font-weight: 600;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+            color: #9C27B0;
+        }
+        
+        /* Address Data Styles */
+        .address-data-container {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #eee;
+        }
+        
+        .address-data-header {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+            font-size: 24px;
+            position: relative;
+        }
+        
+        .address-data-header::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: #9C27B0;
+            margin: 10px auto;
+        }
+        
+        .address-list {
+            margin-bottom: 30px;
+        }
+        
+        .address-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.3s;
+        }
+        
+        .address-item:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .address-name {
+            font-weight: 600;
+            font-size: 18px;
+            flex: 2;
+        }
+        
+        .address-phone {
+            font-weight: 500;
+            color: #666;
+            flex: 2;
+        }
+        
+        .address-city {
+            font-weight: 500;
+            color: #666;
+            flex: 2;
+        }
+        
+        .address-landmark {
+            font-weight: 500;
+            color: #888;
+            flex: 3;
+        }
+        
+        .address-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .address-header-name {
+            flex: 2;
+            text-align: left;
+        }
+        
+        .address-header-phone {
+            flex: 2;
+            text-align: left;
+        }
+        
+        .address-header-city {
+            flex: 2;
+            text-align: left;
+        }
+        
+        .address-header-landmark {
+            flex: 3;
+            text-align: left;
+        }
+        
+        .total-addresses {
+            text-align: center;
+            font-size: 20px;
+            font-weight: 600;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+            color: #9C27B0;
+        }
+        
+        /* File Details Styles */
+        .file-details-container {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #eee;
+        }
+        
+        .file-details-header {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+            font-size: 24px;
+            position: relative;
+        }
+        
+        .file-details-header::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: #2196F3;
+            margin: 10px auto;
+        }
+        
+        .file-details-content {
+            background-color: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #e0e0e0;
+            margin-bottom: 20px;
+        }
+        
+        .file-detail-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .file-detail-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .file-detail-label {
+            font-weight: 600;
+            color: #555;
+            display: inline-block;
+            width: 150px;
+        }
+        
+        .file-detail-value {
+            color: #333;
+        }
+        
+        /* Login Icon Button Styles */
+        .login-icon-button {
+            display: block;
+            margin: 0 auto 20px auto;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b6b, #ff5252);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-icon-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+        }
+        
+        .login-icon-button:active {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+        
+        .login-icon-button img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+            filter: brightness(0) invert(1);
+        }
+        
+        .login-icon-button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.2));
+            border-radius: 50%;
+        }
+        
+        /* Secret Code Input Styles */
+        .secret-code-input-container {
+            display: none;
+            margin-bottom: 20px;
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .secret-code-input {
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            width: 250px;
+            margin-right: 10px;
+            transition: border-color 0.3s;
+        }
+        
+        .secret-code-input:focus {
+            outline: none;
+            border-color: #ff6b6b;
+        }
+        
+        .secret-code-submit-btn {
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .secret-code-submit-btn:hover {
+            background-color: #ff5252;
+        }
+        
+        /* Secret Page Styles */
+        .secret-page-container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+        
+        .secret-page-header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #333;
+            font-size: 32px;
+            position: relative;
+        }
+        
+        .secret-page-header::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: #9C27B0;
+            margin: 15px auto;
+        }
+        
+        .secret-sections-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+        }
+        
+        .secret-section {
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 2px solid #e0e0e0;
+            overflow-x: auto;
+        }
+        
+        .secret-section-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #ff6b6b;
+            font-size: 24px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .secret-back-btn {
+            display: block;
+            margin: 40px auto 0;
+            background-color: #9C27B0;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .secret-back-btn:hover {
+            background-color: #7B1FA2;
+            transform: translateY(-2px);
+        }
+        
+        /* Secret Data Table Styles */
+        .secret-data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        .secret-data-table th {
+            background-color: #f8f9fa;
+            color: #333;
+            font-weight: 600;
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .secret-data-table td {
+            padding: 10px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .secret-data-table tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .secret-data-table .no-data {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            padding: 20px;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h2 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .modal-content {
+                margin: 20px auto;
+                padding: 20px;
+            }
+            
+            .order-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .cart-notification {
+                top: 10px;
+                right: 10px;
+                left: 10px;
+            }
+            
+            .login-modal-content {
+                margin: 20px auto;
+                padding: 30px 20px;
+            }
+            
+            .user-welcome {
+                font-size: 14px;
+                padding: 8px 16px;
+            }
+            
+            .address-modal-content {
+                margin: 20px auto;
+                padding: 30px 20px;
+            }
+            
+            .address-btn, .dishes-btn, .admin-btn {
+                padding: 12px 25px;
+                font-size: 16px;
+            }
+            
+            .cart-badge {
+                top: 10px;
+                right: 10px;
+            }
+            
+            .star-rating {
+                width: 35px;
+                height: 35px;
+                font-size: 14px;
+            }
+            
+            .star-rating::before {
+                font-size: 38px;
+            }
+            
+            .address-btn-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .dishes-ordered-container {
+                margin: 20px auto;
+                padding: 20px;
+            }
+            
+            .dish-header {
+                display: none;
+            }
+            
+            .dish-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .dish-name, .dish-quantity, .dish-price, .dish-total {
+                flex: none;
+                width: 100%;
+                text-align: left;
+            }
+            
+            .dish-quantity {
+                width: auto;
+                align-self: flex-start;
+            }
+            
+            .admin-panel-container {
+                margin: 20px auto;
+                padding: 20px;
+            }
+            
+            .user-header {
+                display: none;
+            }
+            
+            .user-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .user-name, .user-email, .user-login-time {
+                flex: none;
+                width: 100%;
+                text-align: left;
+            }
+            
+            .admin-buttons-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .upload-btn {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+            
+            .address-header {
+                display: none;
+            }
+            
+            .address-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .address-name, .address-phone, .address-city, .address-landmark {
+                flex: none;
+                width: 100%;
+                text-align: left;
+            }
+            
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+            }
+            
+            .counts-us-content {
+                flex-direction: column;
+            }
+            
+            .counts-us-form-container {
+                width: 100%;
+                padding: 30px 20px;
+            }
+            
+            .file-detail-label {
+                width: 120px;
+            }
+            
+            .login-icon-button {
+                width: 70px;
+                height: 70px;
+            }
+            
+            .login-icon-button img {
+                width: 35px;
+                height: 35px;
+            }
+            
+            .secret-sections-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .secret-section {
+                padding: 20px;
+            }
+            
+            .secret-code-input {
+                width: 200px;
+                margin-bottom: 10px;
+                margin-right: 0;
+            }
+            
+            .secret-data-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .back-to-top {
+                bottom: 15px;
+                right: 15px;
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+            
+            .file-detail-label {
+                width: 100px;
+                display: block;
+                margin-bottom: 5px;
+            }
+            
+            .login-icon-button {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .login-icon-button img {
+                width: 30px;
+                height: 30px;
+            }
+            
+            .secret-code-input {
+                width: 100%;
+            }
+            
+            .secret-section {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header>
+        <div class="container header-content">
+            <div class="logo" id="logo">
+                <img src="./Images/images-removebg-preview.png" alt="Kilo Biriyani Logo">
+                <h1>Kilo Biriyani</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#benefits">Close & Open</a></li>
+                    <li><a href="#counts-us">Counts Us</a></li>
+                    <li><a href="#ourfood">Delivery Items</a></li>
+                    <li><a href="#" class="btn" id="orderNowBtn">ORDER NOW</a></li>
+                    <li><a href="#" class="login-btn" id="loginBtn">Log in</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Cart Badge -->
+    <div id="cartBadge" class="cart-badge" style="display: none;">0</div>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top" title="Go to top">
+        ↑
+    </button>
+
+    <!-- Secret Page (Hidden by default) -->
+    <div id="secretPage" class="secret-page-container">
+        <h2 class="secret-page-header">All Form Data Collection</h2>
+        
+        <div class="secret-sections-container">
+            <!-- Login Form Section -->
+            <div class="secret-section">
+                <h3 class="secret-section-title">User Logins</h3>
+                <div id="secretLoginData">
+                    <!-- Login form data will be displayed here -->
+                    <table class="secret-data-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Login Time</th>
+                                <th>IP Address</th>
+                            </tr>
+                        </thead>
+                        <tbody id="secretLoginTableBody">
+                            <tr>
+                                <td colspan="5" class="no-data">No users have logged in yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Counts Us Section -->
+            <div class="secret-section">
+                <h3 class="secret-section-title">Counts Us Form Submissions</h3>
+                <div id="secretCountsUsData">
+                    <!-- Counts Us form data will be displayed here -->
+                    <table class="secret-data-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Message</th>
+                                <th>Time</th>
+                                <th>IP Address</th>
+                            </tr>
+                        </thead>
+                        <tbody id="secretCountsUsTableBody">
+                            <tr>
+                                <td colspan="6" class="no-data">No Counts Us form data submitted yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Address Form Section -->
+            <div class="secret-section">
+                <h3 class="secret-section-title">Delivery Address Form Submissions</h3>
+                <div id="secretAddressData">
+                    <!-- Address form data will be displayed here -->
+                    <table class="secret-data-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>City</th>
+                                <th>Landmark</th>
+                                <th>Time</th>
+                                <th>IP Address</th>
+                            </tr>
+                        </thead>
+                        <tbody id="secretAddressTableBody">
+                            <tr>
+                                <td colspan="7" class="no-data">No delivery address form data submitted yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Orders Section -->
+            <div class="secret-section">
+                <h3 class="secret-section-title">Orders Placed</h3>
+                <div id="secretOrdersData">
+                    <!-- Orders data will be displayed here -->
+                    <table class="secret-data-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Dish Name</th>
+                                <th>Quantity</th>
+                                <th>Price</th>
+                                <th>Total</th>
+                                <th>Ordered By</th>
+                                <th>Time</th>
+                                <th>IP Address</th>
+                            </tr>
+                        </thead>
+                        <tbody id="secretOrdersTableBody">
+                            <tr>
+                                <td colspan="8" class="no-data">No orders placed yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <button class="secret-back-btn" id="secretBackBtn">Back to Main Page</button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Delicious Food, Delivered Fast</h2>
+            <p>Enjoy restaurant-quality meals prepared by top chefs and delivered to your door in minutes. Now serving Colombo, Kandy, and Galle!</p>
+            <a href="#ourfood" class="btn">Delivery Items</a>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits">
+        <div class="container">
+            <h2 class="section-title">Close and Open</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <center>
+                        <h3> Open:- 9.00.AM  and  Close:- 12.00.PM </h3>
+                    </center>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Counts Us Section -->
+    <section id="counts-us">
+        <div class="container">
+            <h2 class="section-title">Counts Us</h2>
+            <div class="counts-us-content">
+                <div class="counts-us-text">
+                    <h3>Help Us Improve Our Service</h3>
+                    <p>We value your feedback! Please fill out the form below to help us understand your needs better and improve our services. Your input is important to us.</p>
+                    <p>Once you submit the form, the information will be sent directly to our WhatsApp number for immediate attention.</p>
+                    <p><strong>Note:</strong> All information provided will be kept confidential and used only to enhance your experience with Kilo Biriyani.</p>
+                </div>
+                <div class="counts-us-form-container">
+                    <form class="counts-us-form" id="countsUsForm">
+                        <h3>Share Your Feedback</h3>
+                        <div class="form-group">
+                            <label for="customerName">Name *</label>
+                            <input type="text" id="customerName" name="customerName" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="customerPhone">Phone Number *</label>
+                            <input type="tel" id="customerPhone" name="customerPhone" placeholder="Enter your phone number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="customerMessage">Your Nite *</label>
+                            <textarea id="customerMessage" name="customerMessage" placeholder="Please ..." required></textarea>
+                        </div>
+                        <button type="submit" class="counts-us-submit-btn">
+                            <span>Send via WhatsApp</span>
+                            <i>📱</i>
+                        </button>
+                    </form>
+                    <div id="whatsappSuccess" class="whatsapp-success">
+                        ✅ Your feedback has been sent to WhatsApp successfully!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Food Section -->
+    <section id="ourfood">
+        <div class="container">
+            <h2 class="section-title">Sales Items</h2>
+            <div class="food-grid">
+                <div class="food-card">
+                    <div class="food-image">
+                        <img src="./Images/WhatsApp Image 2026-01-23 at 14.08.56.jpeg" alt="Chicken Hyderabad Biriyani">
+                    </div>
+                    <div class="food-info">
+                        <center>
+                        <h3>Chicken Hyderabad Biriyani</h3>
+                        <p> Portion (1p) </p>
+                        <div class="food-price">RS.700/=</div>
+                        </center>
+                    </div>
+                </div>
+                <div class="food-card">
+                    <div class="food-image">
+                        <img src="./Images/WhatsApp Image 2026-01-23 at 14.08.58 (1).jpeg" alt="Chicken Hyderabad Biriyani">
+                    </div>
+                    <div class="food-info">
+                        <center>
+                        <h3>Chicken Hyderabad Biriyani Family</h3>
+                        <p>4 Pic</p>
+                        <div class="food-price">RS.2000/=</div>
+                        </center>
+                    </div>
+                </div>
+                <div class="food-card">
+                    <div class="food-image">
+                        <img src="./Images/WhatsApp Image 2026-01-23 at 14.08.58.jpeg" alt="Chicken Hyderabad Biriyani Double">
+                    </div>
+                    <div class="food-info">
+                        <center>
+                        <h3> Chicken Hyderabad Biriyani Double </h3>
+                        <p> 2 Pic </p>
+                        <div class="food-price">RS.1350/=</div>
+                        </center>
+                    </div>
+                </div>
+                <div class="food-card">
+                    <div class="food-image">
+                        <img src="./Images/WhatsApp Image 2026-01-23 at 14.08.59 (1).jpeg" alt="Beef Hyderabad Biriyani Sawan">
+                    </div>
+                    <div class="food-info">
+                        <center>
+                        <h3>Beef Hyderabad Biriyani Sawan</h3>
+                        <p> 6 Pic </p>
+                        <div class="food-price">RS.3900/=</div>
+                        </center>
+                    </div>
+                </div>
+                <div class="food-card">
+                    <div class="food-image">
+                        <img src="./Images/WhatsApp Image 2026-01-23 at 14.08.59.jpeg" alt="Beef Hyderabad Biriyani">
+                    </div>
+                    <div class="food-info">
+                        <center>
+                        <h3>Beef Hyderabad Biriyani Family</h3>
+                        <p> 4 Pic </p>
+                        <div class="food-price">RS.2800/=</div>
+                        </center>
+                    </div>
+                </div>
+                <div class="food-card">
+                    <div class="food-image">
+                        <img src="./Images/WhatsApp Image 2026-01-23 at 14.09.00.jpeg" alt="Beef Hyderabad Biriyani Double">
+                    </div>
+                    <div class="food-info">
+                        <center>
+                        <h3>Beef Hyderabad Biriyani Double</h3>
+                        <p> 1 Pic </p>
+                        <div class="food-price">RS.1950/=</div>
+                        </center>
+                    </div>
+                </div>
+                
+                <!-- ADDITIONAL 7 ITEMS START HERE -->
+                <div class="food-card">
+                    <div class="food-image">
+                        <img src="./Images/WhatsApp Image 2026-01-23 at 14.09.00 (1).jpeg">
+                    </div>
+                    <div class="food-info">
+                        <center>
+                        <h3>Beef Hyderabad biriyani single</h3>
+                        <p> 1 Pic </p>
+                        <div class="food-price">RS.1000/=</div>
+                        </center>
+                    </div>
+                </div>
+                <div class="food-card">
+                    <div class="food-image">
+                        <img src="./Images/WhatsApp Image 2026-01-23 at 14.09.00 (2).jpeg">
+                    </div>
+                    <div class="food-info">
+                        <center>
+                        <h3>Chicken Hyderabad biriyani sawan </h3>
+                        <p>6 Pic</p>
+                        <div class="food-price">RS.2990/=</div>
+                        </center>
+                    </div>
+                </div>
+                <div class="food-card">
+                    <div class="food-image">
+                        <img src="./Images/Afeef.jpeg">
+                    </div>
+                    <div class="food-info">
+                        <center>
+                        <h3>BBQ chicken half set </h3>
+                        <p></p>
+                        <div class="food-price">RS.1400/=</div>
+                        </center>
+                    </div>
+                </div>
+                <div class="food-card">
+                    <div class="food-image">
+                        <img src="./Images/A.jpeg">
+                    </div>
+                    <div class="food-info">
+                        <center>
+                        <h3>BBQ chicken quarter set</h3>
+                        <p></p>
+                        <div class="food-price">RS.700/=</div>
+                        </center>
+                    </div>
+                </div>
+                <div class="food-card">
+                    <div class="food-image">
+                        <img src="./Images/eajfhgiuhrtgiuaerouger.jpeg">
+                    </div>
+                    <div class="food-info">
+                        <center>
+                        <h3>BBQ CHICKEN FULL</h3>
+                        <p></p>
+                        <div class="food-price">RS.2400/=</div>
+                        </center>
+                    </div>
+                </div>
+                <div class="food-card">
+                    <div class="food-image">
+                        <img src="./Images/WhatsApp Image 2026-01-23 at 14.09.04.jpeg">
+                    </div>
+                    <div class="food-info">
+                        <center>
+                        <h3>BBQ CHICKEN HALF</h3>
+                        <p></p>
+                        <div class="food-price">RS.1200/=</div>
+                        </center>
+                    </div>
+                </div>
+                <div class="food-card">
+                    <div class="food-image">
+                        <img src="./Images/AB.jpeg">
+                    </div>
+                    <div class="food-info">
+                        <center>
+                        <h3>BBQ chicken full set </h3>
+                        <p></p>
+                        <div class="food-price">RS.2800/=</div>
+                        </center>
+                    </div>
+                </div>
+                <!-- ADDITIONAL 7 ITEMS END HERE -->
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Kilo Biriyani</h3>
+                    <p>Delivering delicious meals to your doorstep since 2020.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Kilo Biriyani Links</h3>
+                    <ul>
+                        <li><a href="#benefits">Close & Open</a></li>
+                        <li><a href="#counts-us">Counts Us</a></li>
+                        <li><a href="#ourfood">Delivery Items</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li>Email:   Kilo.biriyani@gmail.com</li>
+                        <li>Phone:   +94 766636373 <br>
+                                     +94 753543322   
+                        </li>
+                        <li>Address: Main Street Mavaichenai,Valaichenai</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Payment Methods</h3>
+                    <ul>
+                        <li>Cash on Delivery</li>
+                        <li>Credit/Debit Cards</li>
+                        <li>eZ Cash</li>
+                        <li>mCash</li>
+                        <li>Genie</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Quick Bite Sri Lanka. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Order Now Modal -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title">Order Your Food</h2>
+            <div class="order-grid">
+                <div class="order-card">
+                    <div class="order-image">
+                        <img src="./Images/WhatsApp Image 2026-01-23 at 14.08.56.jpeg">
+                    </div>
+                    <div class="order-info">
+                        <h3>Chicken Hyderabad Biriyani</h3>
+                        <p>Portion (1p)</p>
+                        <div class="order-price">RS.700/=</div>
+                        <button class="order-btn">Order Now</button>
+                    </div>
+                    <div class="star-rating" id="star-1">1</div>
+                </div>
+                <div class="order-card">
+                    <div class="order-image">
+                        <img src="./Images/WhatsApp Image 2026-01-23 at 14.08.58 (1).jpeg">
+                    </div>
+                    <div class="order-info">
+                        <h3>Chicken Hyderabad Biriyani Family</h3>
+                        <p>4 Pic</p>
+                        <div class="order-price">RS.2000/=</div>
+                        <button class="order-btn">Order Now</button>
+                    </div>
+                    <div class="star-rating" id="star-2">1</div>
+                </div>
+                <div class="order-card">
+                    <div class="order-image">
+                        <img src="./Images/WhatsApp Image 2026-01-23 at 14.08.58.jpeg">
+                    </div>
+                    <div class="order-info">
+                        <h3>Chicken Hyderabad Biriyani Double</h3>
+                        <p>2 Pic</p>
+                        <div class="order-price">RS.1350/=</div>
+                        <button class="order-btn">Order Now</button>
+                    </div>
+                    <div class="star-rating" id="star-3">1</div>
+                </div>
+                <div class="order-card">
+                    <div class="order-image">
+                        <img src="./Images/WhatsApp Image 2026-01-23 at 14.08.59 (1).jpeg">
+                    </div>
+                    <div class="order-info">
+                        <h3>Beef Hyderabad Biriyani Sawan</h3>
+                        <p>6 Pic</p>
+                        <div class="order-price">RS.3900/=</div>
+                        <button class="order-btn">Order Now</button>
+                    </div>
+                    <div class="star-rating" id="star-4">1</div>
+                </div>
+                <div class="order-card">
+                    <div class="order-image">
+                        <img src="./Images/WhatsApp Image 2026-01-23 at 14.08.59.jpeg">
+                    </div>
+                    <div class="order-info">
+                        <h3>Beef Hyderabad Biriyani Family</h3>
+                        <p>4 Pic</p>
+                        <div class="order-price">RS.2800/=</div>
+                        <button class="order-btn">Order Now</button>
+                    </div>
+                    <div class="star-rating" id="star-5">1</div>
+                </div>
+                <div class="order-card">
+                    <div class="order-image">
+                        <img src="./Images/WhatsApp Image 2026-01-23 at 14.09.00.jpeg">
+                    </div>
+                    <div class="order-info">
+                        <h3>Beef Hyderabad Biriyani Double</h3>
+                        <p>1 Pic</p>
+                        <div class="order-price">RS.1950/=</div>
+                        <button class="order-btn">Order Now</button>
+                    </div>
+                    <div class="star-rating" id="star-6">1</div>
+                </div>
+                
+                <!-- ADDITIONAL 7 ITEMS IN ORDER MODAL START HERE -->
+                <div class="order-card">
+                    <div class="order-image">
+                        <img src="./Images/WhatsApp Image 2026-01-23 at 14.08.56.jpeg">
+                    </div>
+                    <div class="order-info">
+                        <h3>Mutton Hyderabad Biriyani</h3>
+                        <p>Portion (1p)</p>
+                        <div class="order-price">RS.800/=</div>
+                        <button class="order-btn">Order Now</button>
+                    </div>
+                    <div class="star-rating" id="star-7">1</div>
+                </div>
+                <div class="order-card">
+                    <div class="order-image">
+                        <img src="./Images/WhatsApp Image 2026-01-23 at 14.08.58 (1).jpeg">
+                    </div>
+                    <div class="order-info">
+                        <h3>Mutton Hyderabad Biriyani Family</h3>
+                        <p>4 Pic</p>
+                        <div class="order-price">RS.2500/=</div>
+                        <button class="order-btn">Order Now</button>
+                    </div>
+                    <div class="star-rating" id="star-8">1</div>
+                </div>
+                <div class="order-card">
+                    <div class="order-image">
+                        <img src="./Images/WhatsApp Image 2026-01-23 at 14.08.58.jpeg">
+                    </div>
+                    <div class="order-info">
+                        <h3>Mutton Hyderabad Biriyani Double</h3>
+                        <p>2 Pic</p>
+                        <div class="order-price">RS.1500/=</div>
+                        <button class="order-btn">Order Now</button>
+                    </div>
+                    <div class="star-rating" id="star-9">1</div>
+                </div>
+                <div class="order-card">
+                    <div class="order-image">
+                        <img src="./Images/WhatsApp Image 2026-01-23 at 14.08.59 (1).jpeg">
+                    </div>
+                    <div class="order-info">
+                        <h3>Fish Hyderabad Biriyani</h3>
+                        <p>Portion (1p)</p>
+                        <div class="order-price">RS.750/=</div>
+                        <button class="order-btn">Order Now</button>
+                    </div>
+                    <div class="star-rating" id="star-10">1</div>
+                </div>
+                <div class="order-card">
+                    <div class="order-image">
+                        <img src="./Images/WhatsApp Image 2026-01-23 at 14.08.59.jpeg">
+                    </div>
+                    <div class="order-info">
+                        <h3>Fish Hyderabad Biriyani Family</h3>
+                        <p>4 Pic</p>
+                        <div class="order-price">RS.2200/=</div>
+                        <button class="order-btn">Order Now</button>
+                    </div>
+                    <div class="star-rating" id="star-11">1</div>
+                </div>
+                <div class="order-card">
+                    <div class="order-image">
+                        <img src="./Images/WhatsApp Image 2026-01-23 at 14.09.00.jpeg">
+                    </div>
+                    <div class="order-info">
+                        <h3>Prawn Hyderabad Biriyani</h3>
+                        <p>Portion (1p)</p>
+                        <div class="order-price">RS.900/=</div>
+                        <button class="order-btn">Order Now</button>
+                    </div>
+                    <div class="star-rating" id="star-12">1</div>
+                </div>
+                <div class="order-card">
+                    <div class="order-image">
+                        <img src="./Images/WhatsApp Image 2026-01-23 at 14.08.56.jpeg">
+                    </div>
+                    <div class="order-info">
+                        <h3>Vegetable Hyderabad Biriyani</h3>
+                        <p>Portion (1p)</p>
+                        <div class="order-price">RS.600/=</div>
+                        <button class="order-btn">Order Now</button>
+                    </div>
+                    <div class="star-rating" id="star-13">1</div>
+                </div>
+                <!-- ADDITIONAL 7 ITEMS IN ORDER MODAL END HERE -->
+                
+            </div>
+            
+            <!-- Delivery Address Form Button -->
+            <div class="address-btn-container">
+                <button class="address-btn" id="deliveryAddressBtn">Delivery Address Form</button>
+                <button class="dishes-btn" id="dishesOrderedBtn">The Dishes We Ordered</button>
+                <button class="admin-btn" id="adminBtn">Admin</button>
+            </div>
+            
+            <!-- Address Submitted Message -->
+            <div id="addressSubmittedMessage" class="address-submitted-message" style="display: none;">
+                ✅ Delivery address submitted successfully! Your order will be delivered soon.
+            </div>
+        </div>
+    </div>
+
+    <!-- Address Input Modal -->
+    <div id="addressModal" class="modal">
+        <div class="modal-content address-modal-content">
+            <span class="close-modal" id="closeAddressModal">&times;</span>
+            <h2 class="modal-title">Delivery Address Form</h2>
+            <form class="address-form" id="addressForm">
+                <div class="form-group">
+                    <label for="fullName">Name</label>
+                    <input type="text" id="fullName" name="fullName" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+                </div>
+                <div class="form-group">
+                    <label for="city">City</label>
+                    <input type="text" id="city" name="city" placeholder="Enter your city" required>
+                </div>
+                <div class="form-group">
+                    <label for="landmark">Landmark (Optional)</label>
+                    <input type="text" id="landmark" name="landmark" placeholder="Nearby landmark for easier delivery">
+                </div>
+                <button type="submit" class="address-submit-btn">Confirm Order</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dishes Ordered Modal -->
+    <div id="dishesOrderedModal" class="modal">
+        <div class="modal-content dishes-ordered-container">
+            <span class="close-modal" id="closeDishesModal">&times;</span>
+            <h2 class="dishes-ordered-header">The Dishes We Ordered</h2>
+            <div class="dish-header">
+                <div class="dish-header-name">Dish Name</div>
+                <div class="dish-header-item">Quantity</div>
+                <div class="dish-header-item">Price</div>
+                <div class="dish-header-item">Total</div>
+            </div>
+            <div id="dishesList" class="dishes-list">
+                <!-- Dishes will be dynamically added here -->
+            </div>
+            <div id="totalDishes" class="total-dishes">
+                <!-- Total dishes count will be displayed here -->
+            </div>
+            <div id="totalAmount" class="total-amount">
+                <!-- Total amount will be displayed here -->
+            </div>
+            <button class="back-btn" id="backToOrderBtn">Back to Order</button>
+        </div>
+    </div>
+
+    <!-- Admin Panel Modal -->
+    <div id="adminPanelModal" class="modal">
+        <div class="modal-content admin-panel-container">
+            <span class="close-modal" id="closeAdminModal">&times;</span>
+            <h2 class="admin-panel-header">Admin Panel</h2>
+            <div id="adminLoginForm" class="admin-login-form">
+                <div class="form-group">
+                    <label for="adminPassword">Admin Password</label>
+                    <input type="password" id="adminPassword" name="adminPassword" placeholder="Enter admin password" required>
+                </div>
+                <button type="button" class="admin-login-btn" id="adminLoginBtn">Login as Admin</button>
+            </div>
+            <div id="adminContent" style="display: none;">
+                <!-- File Details Section -->
+                <div class="file-details-container">
+                    <h3 class="file-details-header">First File Details</h3>
+                    <div class="file-details-content" id="fileDetailsContent">
+                        <!-- File details will be displayed here -->
+                    </div>
+                </div>
+                
+                <div class="user-header">
+                    <div class="user-header-name">User Name</div>
+                    <div class="user-header-email">Email</div>
+                    <div class="user-header-time">Login Time</div>
+                </div>
+                <div id="usersList" class="users-list">
+                    <!-- Users will be dynamically added here -->
+                </div>
+                <div id="totalUsers" class="total-users">
+                    <!-- Total users count will be displayed here -->
+                </div>
+                
+                <!-- Address Data Section -->
+                <div class="address-data-container">
+                    <h3 class="address-data-header">Delivery Address Data</h3>
+                    <div class="address-header">
+                        <div class="address-header-name">Name</div>
+                        <div class="address-header-phone">Phone</div>
+                        <div class="address-header-city">City</div>
+                        <div class="address-header-landmark">Landmark</div>
+                    </div>
+                    <div id="addressList" class="address-list">
+                        <!-- Address data will be dynamically added here -->
+                    </div>
+                    <div id="totalAddresses" class="total-addresses">
+                        <!-- Total addresses count will be displayed here -->
+                    </div>
+                </div>
+                
+                <div class="admin-buttons-container">
+                    <button class="upload-btn" id="uploadExcelBtn">Upload to Excel</button>
+                    <button class="admin-back-btn" id="adminBackBtn">Back to Order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content login-modal-content">
+            <span class="close-modal" id="closeLoginModal">&times;</span>
+            
+            <!-- Login Icon Button -->
+            <button class="login-icon-button" id="loginIconBtn">
+                <img src="https://cdn-icons-png.flaticon.com/512/1077/1077114.png" alt="Login Icon">
+            </button>
+            
+            <!-- Secret Code Input (Hidden by default) -->
+            <div class="secret-code-input-container" id="secretCodeContainer">
+                <input type="text" class="secret-code-input" id="secretCodeInput" placeholder="Enter secret code">
+                <button class="secret-code-submit-btn" id="secretCodeSubmitBtn">Submit</button>
+            </div>
+            
+            <h2 class="modal-title">Login to Kilo Biriyani</h2>
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label for="fullname">Name</label>
+                    <input type="text" id="fullname" name="fullname" placeholder="Enter your Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Gmail ID</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your gmail address" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your Password" required>
+                </div>
+                <button type="submit" class="login-submit-btn">
+                    <div class="loading-spinner"></div>
+                    <span>Login</span>
+                </button>
+                <div class="signup-link">
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cart Notification -->
+    <div id="cartNotification" class="cart-notification">
+        Item added to cart successfully!
+    </div>
+
+    <script>
+        // Global variable to track login status
+        let isLoggedIn = false;
+        let currentUser = null;
+        let selectedFoodItem = null;
+        let cartItems = [];
+        let cartCount = 0;
+        
+        // Initialize data from localStorage
+        let orderCounts = JSON.parse(localStorage.getItem('kiloBiriyaniOrderCounts')) || {
+            'Chicken Hyderabad Biriyani': 0,
+            'Chicken Hyderabad Biriyani Family': 0,
+            'Chicken Hyderabad Biriyani Double': 0,
+            'Beef Hyderabad Biriyani Sawan': 0,
+            'Beef Hyderabad Biriyani Family': 0,
+            'Beef Hyderabad Biriyani Double': 0,
+            // Additional 7 items
+            'Mutton Hyderabad Biriyani': 0,
+            'Mutton Hyderabad Biriyani Family': 0,
+            'Mutton Hyderabad Biriyani Double': 0,
+            'Fish Hyderabad Biriyani': 0,
+            'Fish Hyderabad Biriyani Family': 0,
+            'Prawn Hyderabad Biriyani': 0,
+            'Vegetable Hyderabad Biriyani': 0
+        };
+        
+        // Store logged in users
+        let loggedInUsers = JSON.parse(localStorage.getItem('kiloBiriyaniLoggedInUsers')) || [];
+        
+        // Store address data
+        let addressData = JSON.parse(localStorage.getItem('kiloBiriyaniAddressData')) || [];
+        
+        // Store Counts Us form data
+        let countsUsData = JSON.parse(localStorage.getItem('kiloBiriyaniCountsUsData')) || [];
+        
+        // Store Login form data
+        let loginFormData = JSON.parse(localStorage.getItem('kiloBiriyaniLoginFormData')) || [];
+        
+        // Store orders data (who ordered what)
+        let ordersData = JSON.parse(localStorage.getItem('kiloBiriyaniOrdersData')) || [];
+        
+        // Dish prices - updated with all 13 items
+        const dishPrices = {
+            'Chicken Hyderabad Biriyani': 700,
+            'Chicken Hyderabad Biriyani Family': 2000,
+            'Chicken Hyderabad Biriyani Double': 1350,
+            'Beef Hyderabad Biriyani Sawan': 3900,
+            'Beef Hyderabad Biriyani Family': 2800,
+            'Beef Hyderabad Biriyani Double': 1000,
+            // Additional 7 items
+            'Mutton Hyderabad Biriyani': 800,
+            'Mutton Hyderabad Biriyani Family': 2500,
+            'Mutton Hyderabad Biriyani Double': 1500,
+            'Fish Hyderabad Biriyani': 750,
+            'Fish Hyderabad Biriyani Family': 2200,
+            'Prawn Hyderabad Biriyani': 900,
+            'Vegetable Hyderabad Biriyani': 600
+        };
+
+        // Track if user has filled out the address form
+        let addressFormFilled = localStorage.getItem('kiloBiriyaniAddressFormFilled') === 'true' || false;
+        
+        // First file details
+        const firstFileDetails = {
+            fileName: "Kilo_Biriyani_Business_Plan.pdf",
+            fileSize: "2.4 MB",
+            fileType: "PDF Document",
+            uploadDate: "2023-10-15",
+            lastModified: "2023-10-20",
+            description: "Business plan document for Kilo Biriyani food delivery service including market analysis, financial projections, and expansion strategy.",
+            owner: "Mr. Afeef",
+            location: "/Documents/Business/Kilo_Biriyani_Business_Plan.pdf",
+            accessLevel: "Admin Only"
+        };
+
+        // Function to save data to localStorage
+        function saveToLocalStorage() {
+            localStorage.setItem('kiloBiriyaniOrderCounts', JSON.stringify(orderCounts));
+            localStorage.setItem('kiloBiriyaniLoggedInUsers', JSON.stringify(loggedInUsers));
+            localStorage.setItem('kiloBiriyaniAddressData', JSON.stringify(addressData));
+            localStorage.setItem('kiloBiriyaniCountsUsData', JSON.stringify(countsUsData));
+            localStorage.setItem('kiloBiriyaniLoginFormData', JSON.stringify(loginFormData));
+            localStorage.setItem('kiloBiriyaniOrdersData', JSON.stringify(ordersData));
+            localStorage.setItem('kiloBiriyaniAddressFormFilled', addressFormFilled);
+        }
+        
+        // Function to get IP address (simulated for demo)
+        function getIPAddress() {
+            // In a real application, you would get this from a server-side API
+            // For demo purposes, we'll generate a simulated IP
+            const simulatedIPs = [
+                '192.168.1.100',
+                '10.0.0.50',
+                '172.16.0.25',
+                '203.0.113.45',
+                '198.51.100.30'
+            ];
+            return simulatedIPs[Math.floor(Math.random() * simulatedIPs.length)];
+        }
+        
+        // Function to get current user from localStorage
+        function getCurrentUserFromStorage() {
+            const savedUser = localStorage.getItem('kiloBiriyaniCurrentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                isLoggedIn = true;
+                // Update login button to show user's actual full name
+                loginBtn.innerHTML = `👋 ${currentUser.fullname}`;
+                loginBtn.classList.remove('login-btn');
+                loginBtn.classList.add('user-welcome');
+            }
+        }
+        
+        // Initialize current user on page load
+        getCurrentUserFromStorage();
+
+        // Get modal elements
+        const orderModal = document.getElementById('orderModal');
+        const orderNowBtn = document.getElementById('orderNowBtn');
+        const closeModal = document.querySelector('.close-modal');
+        const cartNotification = document.getElementById('cartNotification');
+        const cartBadge = document.getElementById('cartBadge');
+        
+        // Login modal elements
+        const loginModal = document.getElementById('loginModal');
+        const loginBtn = document.getElementById('loginBtn');
+        const closeLoginModal = document.getElementById('closeLoginModal');
+        const loginForm = document.getElementById('loginForm');
+        const loginSubmitBtn = loginForm.querySelector('.login-submit-btn');
+        const loginIconBtn = document.getElementById('loginIconBtn');
+        const secretCodeContainer = document.getElementById('secretCodeContainer');
+        const secretCodeInput = document.getElementById('secretCodeInput');
+        const secretCodeSubmitBtn = document.getElementById('secretCodeSubmitBtn');
+        
+        // Address modal elements
+        const addressModal = document.getElementById('addressModal');
+        const closeAddressModal = document.getElementById('closeAddressModal');
+        const addressForm = document.getElementById('addressForm');
+        
+        // Dishes Ordered modal elements
+        const dishesOrderedModal = document.getElementById('dishesOrderedModal');
+        const closeDishesModal = document.getElementById('closeDishesModal');
+        const dishesList = document.getElementById('dishesList');
+        const totalDishes = document.getElementById('totalDishes');
+        const totalAmount = document.getElementById('totalAmount');
+        const backToOrderBtn = document.getElementById('backToOrderBtn');
+        
+        // Admin Panel elements
+        const adminPanelModal = document.getElementById('adminPanelModal');
+        const adminBtn = document.getElementById('adminBtn');
+        const closeAdminModal = document.getElementById('closeAdminModal');
+        const adminLoginBtn = document.getElementById('adminLoginBtn');
+        const adminPassword = document.getElementById('adminPassword');
+        const adminLoginForm = document.getElementById('adminLoginForm');
+        const adminContent = document.getElementById('adminContent');
+        const usersList = document.getElementById('usersList');
+        const totalUsers = document.getElementById('totalUsers');
+        const adminBackBtn = document.getElementById('adminBackBtn');
+        const uploadExcelBtn = document.getElementById('uploadExcelBtn');
+        
+        // File details element
+        const fileDetailsContent = document.getElementById('fileDetailsContent');
+        
+        // Address data elements
+        const addressList = document.getElementById('addressList');
+        const totalAddresses = document.getElementById('totalAddresses');
+        
+        // Delivery Address Button
+        const deliveryAddressBtn = document.getElementById('deliveryAddressBtn');
+        
+        // Dishes Ordered Button
+        const dishesOrderedBtn = document.getElementById('dishesOrderedBtn');
+        
+        // Address Submitted Message
+        const addressSubmittedMessage = document.getElementById('addressSubmittedMessage');
+        
+        // Logo element
+        const logo = document.getElementById('logo');
+        
+        // Back to Top Button
+        const backToTopBtn = document.getElementById('backToTop');
+        
+        // Counts Us Form elements
+        const countsUsForm = document.getElementById('countsUsForm');
+        const whatsappSuccess = document.getElementById('whatsappSuccess');
+        
+        // Secret Page elements
+        const secretPage = document.getElementById('secretPage');
+        const secretBackBtn = document.getElementById('secretBackBtn');
+        
+        // Secret page table bodies
+        const secretLoginTableBody = document.getElementById('secretLoginTableBody');
+        const secretCountsUsTableBody = document.getElementById('secretCountsUsTableBody');
+        const secretAddressTableBody = document.getElementById('secretAddressTableBody');
+        const secretOrdersTableBody = document.getElementById('secretOrdersTableBody');
+        
+        // WhatsApp phone number
+        const whatsappNumber = "+94766636373"; // +94 766636373 without spaces
+        
+        // Function to check if user has placed any orders
+        function hasOrders() {
+            for (const dish in orderCounts) {
+                if (orderCounts[dish] > 0) {
+                    return true;
+                }
+            }
+            return false;
+        }
+        
+        // Function to check if user is logged in
+        function checkLogin() {
+            return isLoggedIn;
+        }
+        
+        // Function to redirect to login if not logged in
+        function requireLogin() {
+            if (!checkLogin()) {
+                // Close order modal if open
+                orderModal.style.display = 'none';
+                // Open login modal
+                loginModal.style.display = 'block';
+                return false;
+            }
+            return true;
+        }
+        
+        // Function to update UI after address form submission
+        function updateUIAfterAddressSubmission() {
+            // Hide the delivery address button
+            deliveryAddressBtn.style.display = 'none';
+            
+            // Show the address submitted message
+            addressSubmittedMessage.style.display = 'block';
+            
+            // Update the address button container layout
+            const addressBtnContainer = document.querySelector('.address-btn-container');
+            if (addressBtnContainer) {
+                addressBtnContainer.style.justifyContent = 'center';
+            }
+        }
+        
+        // Function to update cart badge
+        function updateCartBadge() {
+            let totalItems = 0;
+            for (const dish in orderCounts) {
+                totalItems += orderCounts[dish];
+            }
+            cartCount = totalItems;
+            
+            if (cartCount > 0) {
+                cartBadge.textContent = cartCount;
+                cartBadge.style.display = 'flex';
+            } else {
+                cartBadge.style.display = 'none';
+            }
+        }
+        
+        // Initialize cart badge on page load
+        updateCartBadge();
+        
+        // Function to show star rating - updated for all 13 items
+        function showStarRating(foodItem, count) {
+            const starElements = {
+                'Chicken Hyderabad Biriyani': document.getElementById('star-1'),
+                'Chicken Hyderabad Biriyani Family': document.getElementById('star-2'),
+                'Chicken Hyderabad Biriyani Double': document.getElementById('star-3'),
+                'Beef Hyderabad Biriyani Sawan': document.getElementById('star-4'),
+                'Beef Hyderabad Biriyani Family': document.getElementById('star-5'),
+                'Beef Hyderabad Biriyani Double': document.getElementById('star-6'),
+                // Additional 7 items
+                'Mutton Hyderabad Biriyani': document.getElementById('star-7'),
+                'Mutton Hyderabad Biriyani Family': document.getElementById('star-8'),
+                'Mutton Hyderabad Biriyani Double': document.getElementById('star-9'),
+                'Fish Hyderabad Biriyani': document.getElementById('star-10'),
+                'Fish Hyderabad Biriyani Family': document.getElementById('star-11'),
+                'Prawn Hyderabad Biriyani': document.getElementById('star-12'),
+                'Vegetable Hyderabad Biriyani': document.getElementById('star-13')
+            };
+            
+            const starElement = starElements[foodItem];
+            if (starElement) {
+                starElement.textContent = count;
+                starElement.classList.add('show');
+                
+                // Hide the star after 2 seconds
+                setTimeout(() => {
+                    starElement.classList.remove('show');
+                }, 2000);
+            }
+        }
+        
+        // Function to display ordered dishes
+        function displayOrderedDishes() {
+            // Clear previous dishes list
+            dishesList.innerHTML = '';
+            
+            let totalItems = 0;
+            let totalPrice = 0;
+            let hasOrders = false;
+            
+            // Loop through all dishes and display those with orders
+            for (const dish in orderCounts) {
+                if (orderCounts[dish] > 0) {
+                    hasOrders = true;
+                    totalItems += orderCounts[dish];
+                    const dishTotalPrice = dishPrices[dish] * orderCounts[dish];
+                    totalPrice += dishTotalPrice;
+                    
+                    const dishItem = document.createElement('div');
+                    dishItem.className = 'dish-item';
+                    dishItem.innerHTML = `
+                        <div class="dish-name">${dish}</div>
+                        <div class="dish-quantity">${orderCounts[dish]}</div>
+                        <div class="dish-price">RS ${dishPrices[dish]}/=</div>
+                        <div class="dish-total">RS ${dishTotalPrice}/=</div>
+                    `;
+                    dishesList.appendChild(dishItem);
+                }
+            }
+            
+            // If no orders, show message
+            if (!hasOrders) {
+                dishesList.innerHTML = '<div class="no-orders">No dishes ordered yet. Start ordering now!</div>';
+                totalDishes.innerHTML = '';
+                totalAmount.innerHTML = '';
+            } else {
+                totalDishes.innerHTML = `Total Dishes Ordered: ${totalItems}`;
+                totalAmount.innerHTML = `Total Amount: RS ${totalPrice}/=`;
+            }
+            
+            // Show the dishes ordered modal
+            dishesOrderedModal.style.display = 'block';
+        }
+        
+        // Function to display secret page data with proper tables
+        function displaySecretPageData() {
+            // Display Login data
+            displaySecretLoginData();
+            
+            // Display Counts Us data
+            displaySecretCountsUsData();
+            
+            // Display Address data
+            displaySecretAddressData();
+            
+            // Display Orders data
+            displaySecretOrdersData();
+        }
+        
+        // Function to display Login data on secret page
+        function displaySecretLoginData() {
+            secretLoginTableBody.innerHTML = '';
+            
+            if (loggedInUsers.length === 0) {
+                secretLoginTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="no-data">No users have logged in yet.</td>
+                    </tr>
+                `;
+            } else {
+                loggedInUsers.forEach((user, index) => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${index + 1}</td>
+                        <td>${user.fullname}</td>
+                        <td>${user.email}</td>
+                        <td>${user.loginTime}</td>
+                        <td>${user.ipAddress || 'N/A'}</td>
+                    `;
+                    secretLoginTableBody.appendChild(row);
+                });
+            }
+        }
+        
+        // Function to display Counts Us data on secret page
+        function displaySecretCountsUsData() {
+            secretCountsUsTableBody.innerHTML = '';
+            
+            if (countsUsData.length === 0) {
+                secretCountsUsTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="no-data">No Counts Us form data submitted yet.</td>
+                    </tr>
+                `;
+            } else {
+                countsUsData.forEach((data, index) => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${index + 1}</td>
+                        <td>${data.customerName}</td>
+                        <td>${data.customerPhone}</td>
+                        <td>${data.customerMessage.substring(0, 30)}${data.customerMessage.length > 30 ? '...' : ''}</td>
+                        <td>${new Date(data.timestamp).toLocaleString()}</td>
+                        <td>${data.ipAddress || 'N/A'}</td>
+                    `;
+                    secretCountsUsTableBody.appendChild(row);
+                });
+            }
+        }
+        
+        // Function to display Address data on secret page
+        function displaySecretAddressData() {
+            secretAddressTableBody.innerHTML = '';
+            
+            if (addressData.length === 0) {
+                secretAddressTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="no-data">No delivery address form data submitted yet.</td>
+                    </tr>
+                `;
+            } else {
+                addressData.forEach((data, index) => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${index + 1}</td>
+                        <td>${data.fullName}</td>
+                        <td>${data.phone}</td>
+                        <td>${data.city}</td>
+                        <td>${data.landmark || 'N/A'}</td>
+                        <td>${new Date(data.timestamp).toLocaleString()}</td>
+                        <td>${data.ipAddress || 'N/A'}</td>
+                    `;
+                    secretAddressTableBody.appendChild(row);
+                });
+            }
+        }
+        
+        // Function to display Orders data on secret page
+        function displaySecretOrdersData() {
+            secretOrdersTableBody.innerHTML = '';
+            
+            if (ordersData.length === 0) {
+                secretOrdersTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="no-data">No orders placed yet.</td>
+                    </tr>
+                `;
+            } else {
+                ordersData.forEach((order, index) => {
+                    const totalPrice = dishPrices[order.dishName] * order.quantity;
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${index + 1}</td>
+                        <td>${order.dishName}</td>
+                        <td>${order.quantity}</td>
+                        <td>RS ${dishPrices[order.dishName]}/=</td>
+                        <td>RS ${totalPrice}/=</td>
+                        <td>${order.orderedBy}</td>
+                        <td>${new Date(order.timestamp).toLocaleString()}</td>
+                        <td>${order.ipAddress || 'N/A'}</td>
+                    `;
+                    secretOrdersTableBody.appendChild(row);
+                });
+            }
+        }
+        
+        // Function to display first file details
+        function displayFileDetails() {
+            fileDetailsContent.innerHTML = '';
+            
+            const fileDetailsHTML = `
+                <div class="file-detail-item">
+                    <span class="file-detail-label">File Name:</span>
+                    <span class="file-detail-value">${firstFileDetails.fileName}</span>
+                </div>
+                <div class="file-detail-item">
+                    <span class="file-detail-label">File Size:</span>
+                    <span class="file-detail-value">${firstFileDetails.fileSize}</span>
+                </div>
+                <div class="file-detail-item">
+                    <span class="file-detail-label">File Type:</span>
+                    <span class="file-detail-value">${firstFileDetails.fileType}</span>
+                </div>
+                <div class="file-detail-item">
+                    <span class="file-detail-label">Upload Date:</span>
+                    <span class="file-detail-value">${firstFileDetails.uploadDate}</span>
+                </div>
+                <div class="file-detail-item">
+                    <span class="file-detail-label">Last Modified:</span>
+                    <span class="file-detail-value">${firstFileDetails.lastModified}</span>
+                </div>
+                <div class="file-detail-item">
+                    <span class="file-detail-label">Description:</span>
+                    <span class="file-detail-value">${firstFileDetails.description}</span>
+                </div>
+                <div class="file-detail-item">
+                    <span class="file-detail-label">Owner:</span>
+                    <span class="file-detail-value">${firstFileDetails.owner}</span>
+                </div>
+                <div class="file-detail-item">
+                    <span class="file-detail-label">Location:</span>
+                    <span class="file-detail-value">${firstFileDetails.location}</span>
+                </div>
+                <div class="file-detail-item">
+                    <span class="file-detail-label">Access Level:</span>
+                    <span class="file-detail-value">${firstFileDetails.accessLevel}</span>
+                </div>
+            `;
+            
+            fileDetailsContent.innerHTML = fileDetailsHTML;
+        }
+        
+        // Function to display logged in users in admin panel
+        function displayLoggedInUsers() {
+            // Clear previous users list
+            usersList.innerHTML = '';
+            
+            if (loggedInUsers.length === 0) {
+                usersList.innerHTML = '<div class="no-orders">No users have logged in yet.</div>';
+                totalUsers.innerHTML = '';
+            } else {
+                // Display each user
+                loggedInUsers.forEach(user => {
+                    const userItem = document.createElement('div');
+                    userItem.className = 'user-item';
+                    userItem.innerHTML = `
+                        <div class="user-name">${user.fullname}</div>
+                        <div class="user-email">${user.email}</div>
+                        <div class="user-login-time">${user.loginTime}</div>
+                    `;
+                    usersList.appendChild(userItem);
+                });
+                
+                totalUsers.innerHTML = `Total Users Logged In: ${loggedInUsers.length}`;
+            }
+        }
+        
+        // Function to display address data in admin panel
+        function displayAddressData() {
+            // Clear previous address list
+            addressList.innerHTML = '';
+            
+            if (addressData.length === 0) {
+                addressList.innerHTML = '<div class="no-orders">No delivery addresses submitted yet.</div>';
+                totalAddresses.innerHTML = '';
+            } else {
+                // Display each address
+                addressData.forEach(address => {
+                    const addressItem = document.createElement('div');
+                    addressItem.className = 'address-item';
+                    addressItem.innerHTML = `
+                        <div class="address-name">${address.fullName}</div>
+                        <div class="address-phone">${address.phone}</div>
+                        <div class="address-city">${address.city}</div>
+                        <div class="address-landmark">${address.landmark || 'N/A'}</div>
+                    `;
+                    addressList.appendChild(addressItem);
+                });
+                
+                totalAddresses.innerHTML = `Total Addresses Submitted: ${addressData.length}`;
+            }
+        }
+        
+        // Function to export user data to Excel
+        function exportToExcel() {
+            if (loggedInUsers.length === 0 && addressData.length === 0 && countsUsData.length === 0 && ordersData.length === 0) {
+                alert("No data available to export.");
+                return;
+            }
+            
+            // Create CSV content
+            let csvContent = "";
+            
+            // Add user data
+            if (loggedInUsers.length > 0) {
+                csvContent += "Users\n";
+                csvContent += "Name,Email,Login Time,IP Address\n";
+                
+                loggedInUsers.forEach(user => {
+                    csvContent += `"${user.fullname}","${user.email}","${user.loginTime}","${user.ipAddress || 'N/A'}"\n`;
+                });
+                
+                csvContent += "\n";
+            }
+            
+            // Add Counts Us data
+            if (countsUsData.length > 0) {
+                csvContent += "Counts Us Form Submissions\n";
+                csvContent += "Name,Phone,Message,Time,IP Address\n";
+                
+                countsUsData.forEach(data => {
+                    csvContent += `"${data.customerName}","${data.customerPhone}","${data.customerMessage}","${new Date(data.timestamp).toLocaleString()}","${data.ipAddress || 'N/A'}"\n`;
+                });
+                
+                csvContent += "\n";
+            }
+            
+            // Add address data
+            if (addressData.length > 0) {
+                csvContent += "Delivery Addresses\n";
+                csvContent += "Name,Phone,City,Landmark,Time,IP Address\n";
+                
+                addressData.forEach(address => {
+                    csvContent += `"${address.fullName}","${address.phone}","${address.city}","${address.landmark || 'N/A'}","${new Date(address.timestamp).toLocaleString()}","${address.ipAddress || 'N/A'}"\n`;
+                });
+                
+                csvContent += "\n";
+            }
+            
+            // Add orders data
+            if (ordersData.length > 0) {
+                csvContent += "Orders\n";
+                csvContent += "Dish Name,Quantity,Price,Total,Ordered By,Time,IP Address\n";
+                
+                ordersData.forEach(order => {
+                    const totalPrice = dishPrices[order.dishName] * order.quantity;
+                    csvContent += `"${order.dishName}","${order.quantity}","RS ${dishPrices[order.dishName]}/=","RS ${totalPrice}/=","${order.orderedBy}","${new Date(order.timestamp).toLocaleString()}","${order.ipAddress || 'N/A'}"\n`;
+                });
+            }
+            
+            // Create blob and download link
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            const currentDate = new Date().toISOString().split('T')[0];
+            
+            link.setAttribute("href", url);
+            link.setAttribute("download", `kilobiriyani_data_${currentDate}.csv`);
+            link.style.visibility = 'hidden';
+            
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // Show success message
+            alert(`Data exported successfully! File downloaded as "kilobiriyani_data_${currentDate}.csv"`);
+        }
+        
+        // Function to handle order modal close
+        function handleOrderModalClose() {
+            // Check if user has placed orders but hasn't filled out the address form
+            if (hasOrders() && !addressFormFilled) {
+                // Show a confirmation message
+                const shouldShowAddressForm = confirm("You have placed orders but haven't provided delivery address. Would you like to fill out the delivery address form now?");
+                
+                if (shouldShowAddressForm) {
+                    // Close order modal and open address modal
+                    orderModal.style.display = 'none';
+                    addressModal.style.display = 'block';
+                } else {
+                    // User chose not to fill address, just close the modal
+                    orderModal.style.display = 'none';
+                }
+            } else {
+                // No orders placed or address already filled, just close the modal
+                orderModal.style.display = 'none';
+            }
+        }
+        
+        // Function to scroll to top smoothly
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // Function to show/hide back to top button based on scroll position
+        function toggleBackToTopButton() {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        }
+        
+        // Function to send form data to WhatsApp
+        function sendToWhatsApp(formData) {
+            // Format the message
+            let message = `*New Feedback from Kilo Biriyani Website*\n\n`;
+            message += `*Name:* ${formData.customerName}\n`;
+            message += `*Phone:* ${formData.customerPhone}\n`;
+            message += `*Message:* ${formData.customerMessage}\n\n`;
+            message += `*Submitted on:* ${new Date().toLocaleString()}`;
+            
+            // Encode the message for URL
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Create WhatsApp URL
+            // Remove any non-digit characters from the phone number
+            const cleanPhoneNumber = whatsappNumber.replace(/\D/g, '');
+            const whatsappURL = `https://wa.me/${cleanPhoneNumber}?text=${encodedMessage}`;
+            
+            // Open WhatsApp in a new tab
+            window.open(whatsappURL, '_blank');
+            
+            // Show success message
+            whatsappSuccess.style.display = 'block';
+            
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                whatsappSuccess.style.display = 'none';
+            }, 5000);
+            
+            // Reset the form
+            countsUsForm.reset();
+        }
+        
+        // Function to animate login icon button
+        function animateLoginIconButton() {
+            const iconButton = document.getElementById('loginIconBtn');
+            iconButton.style.transform = 'translateY(-5px) scale(1.1)';
+            iconButton.style.boxShadow = '0 8px 25px rgba(255, 107, 107, 0.5)';
+            
+            setTimeout(() => {
+                iconButton.style.transform = 'translateY(0) scale(1)';
+                iconButton.style.boxShadow = '0 4px 15px rgba(255, 107, 107, 0.3)';
+            }, 200);
+        }
+        
+        // Function to toggle secret code input
+        function toggleSecretCodeInput() {
+            if (secretCodeContainer.style.display === 'block') {
+                secretCodeContainer.style.display = 'none';
+            } else {
+                secretCodeContainer.style.display = 'block';
+                secretCodeInput.focus();
+            }
+        }
+        
+        // Function to check secret code and show secret page
+        function checkSecretCode() {
+            const secretCode = secretCodeInput.value.trim();
+            
+            if (secretCode === 'KiloBiriyani100') {
+                // Hide all modals
+                loginModal.style.display = 'none';
+                orderModal.style.display = 'none';
+                addressModal.style.display = 'none';
+                dishesOrderedModal.style.display = 'none';
+                adminPanelModal.style.display = 'none';
+                
+                // Hide main content sections
+                document.querySelector('.hero').style.display = 'none';
+                document.getElementById('benefits').style.display = 'none';
+                document.getElementById('counts-us').style.display = 'none';
+                document.getElementById('ourfood').style.display = 'none';
+                document.querySelector('footer').style.display = 'none';
+                document.querySelector('header').style.display = 'none';
+                
+                // Show secret page
+                secretPage.style.display = 'block';
+                
+                // Display all collected data
+                displaySecretPageData();
+                
+                // Reset secret code input
+                secretCodeInput.value = '';
+                secretCodeContainer.style.display = 'none';
+            } else {
+                alert('Incorrect secret code. Please try again.');
+                secretCodeInput.value = '';
+                secretCodeInput.focus();
+            }
+        }
+        
+        // Function to go back to main page from secret page
+        function goBackToMainPage() {
+            // Show all main content sections
+            document.querySelector('.hero').style.display = 'block';
+            document.getElementById('benefits').style.display = 'block';
+            document.getElementById('counts-us').style.display = 'block';
+            document.getElementById('ourfood').style.display = 'block';
+            document.querySelector('footer').style.display = 'block';
+            document.querySelector('header').style.display = 'flex';
+            
+            // Hide secret page
+            secretPage.style.display = 'none';
+        }
+        
+        // Refresh page when logo is clicked
+        logo.addEventListener('click', function() {
+            location.reload();
+        });
+        
+        // Open order modal when Order Now button is clicked
+        orderNowBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            if (!requireLogin()) {
+                return; // Stop execution if not logged in
+            }
+            
+            // If logged in, open order modal
+            orderModal.style.display = 'block';
+        });
+        
+        // Open login modal when Login button is clicked
+        loginBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            loginModal.style.display = 'block';
+            animateLoginIconButton();
+        });
+        
+        // Toggle secret code input when Login Icon Button is clicked
+        loginIconBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            toggleSecretCodeInput();
+            animateLoginIconButton();
+        });
+        
+        // Submit secret code when Enter is pressed
+        secretCodeInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkSecretCode();
+            }
+        });
+        
+        // Submit secret code when Submit button is clicked
+        secretCodeSubmitBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            checkSecretCode();
+        });
+        
+        // Go back to main page from secret page
+        secretBackBtn.addEventListener('click', function() {
+            goBackToMainPage();
+        });
+        
+        // Open address modal when Delivery Address Form button is clicked
+        deliveryAddressBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            addressModal.style.display = 'block';
+        });
+        
+        // Open dishes ordered modal when The Dishes We Ordered button is clicked
+        dishesOrderedBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            displayOrderedDishes();
+        });
+        
+        // Open admin panel modal when Admin button is clicked
+        adminBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            adminPanelModal.style.display = 'block';
+            // Reset admin login form
+            adminPassword.value = '';
+            adminLoginForm.style.display = 'flex';
+            adminContent.style.display = 'none';
+        });
+        
+        // Admin login functionality
+        adminLoginBtn.addEventListener('click', function() {
+            const password = adminPassword.value;
+            const adminPasswordCorrect = "Kilo Biriyani123@#";
+            
+            if (password === adminPasswordCorrect) {
+                // Show admin content
+                adminLoginForm.style.display = 'none';
+                adminContent.style.display = 'block';
+                
+                // Display file details
+                displayFileDetails();
+                
+                // Display logged in users
+                displayLoggedInUsers();
+                
+                // Display address data
+                displayAddressData();
+            } else {
+                alert("Incorrect admin password. Please try again.");
+                adminPassword.value = '';
+                adminPassword.focus();
+            }
+        });
+        
+        // Upload to Excel functionality
+        uploadExcelBtn.addEventListener('click', function() {
+            exportToExcel();
+        });
+        
+        // Admin back button
+        adminBackBtn.addEventListener('click', function() {
+            adminPanelModal.style.display = 'none';
+            orderModal.style.display = 'block';
+        });
+        
+        // Close modals when X is clicked
+        closeModal.addEventListener('click', function() {
+            handleOrderModalClose();
+        });
+        
+        closeLoginModal.addEventListener('click', function() {
+            loginModal.style.display = 'none';
+            // Hide secret code input when closing modal
+            secretCodeContainer.style.display = 'none';
+        });
+        
+        closeAddressModal.addEventListener('click', function() {
+            addressModal.style.display = 'none';
+        });
+        
+        closeDishesModal.addEventListener('click', function() {
+            dishesOrderedModal.style.display = 'none';
+        });
+        
+        closeAdminModal.addEventListener('click', function() {
+            adminPanelModal.style.display = 'none';
+        });
+        
+        // Back to order button
+        backToOrderBtn.addEventListener('click', function() {
+            dishesOrderedModal.style.display = 'none';
+            orderModal.style.display = 'block';
+        });
+        
+        // Back to top button click event
+        backToTopBtn.addEventListener('click', function() {
+            scrollToTop();
+        });
+        
+        // Close modals when clicking outside the modal content
+        window.addEventListener('click', function(e) {
+            if (e.target === orderModal) {
+                handleOrderModalClose();
+            }
+            if (e.target === loginModal) {
+                loginModal.style.display = 'none';
+                // Hide secret code input when closing modal
+                secretCodeContainer.style.display = 'none';
+            }
+            if (e.target === addressModal) {
+                addressModal.style.display = 'none';
+            }
+            if (e.target === dishesOrderedModal) {
+                dishesOrderedModal.style.display = 'none';
+            }
+            if (e.target === adminPanelModal) {
+                adminPanelModal.style.display = 'none';
+            }
+        });
+        
+        // Login form submission
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const fullname = document.getElementById('fullname').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Simple validation
+            if (fullname && email && password) {
+                // Show loading spinner
+                loginSubmitBtn.classList.add('loading');
+                loginSubmitBtn.disabled = true;
+                
+                // Simulate login process with delay
+                setTimeout(() => {
+                    // Set login status
+                    isLoggedIn = true;
+                    currentUser = { fullname, email };
+                    
+                    // Save current user to localStorage
+                    localStorage.setItem('kiloBiriyaniCurrentUser', JSON.stringify(currentUser));
+                    
+                    // Add user to logged in users list with timestamp and IP
+                    const loginTime = new Date().toLocaleString();
+                    const ipAddress = getIPAddress();
+                    const userData = {
+                        fullname,
+                        email,
+                        password,
+                        loginTime,
+                        ipAddress,
+                        timestamp: new Date().toISOString()
+                    };
+                    
+                    loggedInUsers.push(userData);
+                    
+                    // Store login form data
+                    loginFormData.push(userData);
+                    
+                    // Save to localStorage
+                    saveToLocalStorage();
+                    
+                    // Hide loading spinner
+                    loginSubmitBtn.classList.remove('loading');
+                    loginSubmitBtn.disabled = false;
+                    
+                    // Show success message
+                    alert(`Login successful! Welcome back, ${fullname}!`);
+                    loginModal.style.display = 'none';
+                    
+                    // Reset form
+                    loginForm.reset();
+                    
+                    // Update login button to show user's actual full name
+                    loginBtn.innerHTML = `👋 ${fullname}`;
+                    loginBtn.classList.remove('login-btn');
+                    loginBtn.classList.add('user-welcome');
+                    
+                    // Now automatically open the order modal after successful login
+                    orderModal.style.display = 'block';
+                }, 1500); // Simulate 1.5 second loading time
+            } else {
+                alert('Please fill in all fields');
+            }
+        });
+        
+        // Address form submission
+        addressForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const fullName = document.getElementById('fullName').value;
+            const phone = document.getElementById('phone').value;
+            const city = document.getElementById('city').value;
+            const landmark = document.getElementById('landmark').value;
+            
+            if (fullName && phone && city) {
+                // Mark address form as filled
+                addressFormFilled = true;
+                
+                // Store address data with timestamp and IP
+                const address = {
+                    fullName,
+                    phone,
+                    city,
+                    landmark: landmark || '',
+                    timestamp: new Date().toISOString(),
+                    ipAddress: getIPAddress()
+                };
+                
+                addressData.push(address);
+                
+                // Save to localStorage
+                saveToLocalStorage();
+                
+                // Update UI to hide address button and show success message
+                updateUIAfterAddressSubmission();
+                
+                // Show success message
+                cartNotification.textContent = `Your order will be delivered to ${city}${landmark ? `, near ${landmark}` : ''}.`;
+                cartNotification.style.display = 'block';
+                
+                // Close address modal
+                addressModal.style.display = 'none';
+                
+                // Reset form
+                addressForm.reset();
+                
+                // Hide notification after 5 seconds
+                setTimeout(() => {
+                    cartNotification.style.display = 'none';
+                }, 5000);
+            } else {
+                alert('Please fill in all required fields');
+            }
+        });
+        
+        // Counts Us form submission
+        countsUsForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = {
+                customerName: document.getElementById('customerName').value,
+                customerPhone: document.getElementById('customerPhone').value,
+                customerMessage: document.getElementById('customerMessage').value,
+                timestamp: new Date().toISOString(),
+                ipAddress: getIPAddress()
+            };
+            
+            // Validate required fields
+            if (!formData.customerName || !formData.customerPhone || !formData.customerMessage) {
+                alert('Please fill in all required fields (marked with *)');
+                return;
+            }
+            
+            // Store Counts Us form data
+            countsUsData.push(formData);
+            
+            // Save to localStorage
+            saveToLocalStorage();
+            
+            // Send to WhatsApp
+            sendToWhatsApp(formData);
+        });
+        
+        // Order functionality with star rating
+        const orderBtns = document.querySelectorAll('.order-btn');
+        orderBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Check if user is logged in before allowing order
+                if (!requireLogin()) {
+                    return; // Stop execution if not logged in
+                }
+                
+                const foodItem = this.parentElement.querySelector('h3').textContent;
+                const foodPrice = this.parentElement.querySelector('.order-price').textContent;
+                
+                // Store selected food item
+                selectedFoodItem = foodItem;
+                
+                // Increment order count for this item
+                orderCounts[foodItem]++;
+                
+                // Update cart badge
+                updateCartBadge();
+                
+                // Store order data with timestamp and IP
+                const orderData = {
+                    dishName: foodItem,
+                    quantity: orderCounts[foodItem],
+                    timestamp: new Date().toISOString(),
+                    orderedBy: currentUser ? currentUser.fullname : 'Anonymous',
+                    ipAddress: getIPAddress()
+                };
+                
+                ordersData.push(orderData);
+                
+                // Save to localStorage
+                saveToLocalStorage();
+                
+                // Show star rating with the count
+                showStarRating(foodItem, orderCounts[foodItem]);
+                
+                // Show success message
+                cartNotification.textContent = `${foodItem} ordered ${orderCounts[foodItem]} time(s)!`;
+                cartNotification.style.display = 'block';
+                
+                // Hide notification after 3 seconds
+                setTimeout(() => {
+                    cartNotification.style.display = 'none';
+                }, 3000);
+            });
+        });
+        
+        // Show/hide back to top button on scroll
+        window.addEventListener('scroll', toggleBackToTopButton);
+        
+        // Initialize back to top button visibility
+        toggleBackToTopButton();
+        
+        // Initialize UI if address form was already filled
+        if (addressFormFilled) {
+            updateUIAfterAddressSubmission();
+        }
+    </script>
+</body>
+</html>
